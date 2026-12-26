@@ -2,6 +2,10 @@ CREATE DATABASE IF NOT EXISTS medicore_db
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE medicore_db;
 
+-- users: all accounts, with a role for each
+-- appointments: bookings, linked to users by user_id
+-- departments: list of department names
+
 CREATE TABLE IF NOT EXISTS users (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     full_name VARCHAR(100) NOT NULL,
@@ -14,6 +18,10 @@ CREATE TABLE IF NOT EXISTS users (
     role ENUM('patient','doctor','receptionist','admin') NOT NULL DEFAULT 'patient',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
+
+-- users: all accounts, with a role for each
+-- appointments: bookings, linked to users by user_id
+-- departments: list of department names
 
 CREATE TABLE IF NOT EXISTS appointments (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -28,6 +36,10 @@ CREATE TABLE IF NOT EXISTS appointments (
     CONSTRAINT fk_appointments_user FOREIGN KEY (user_id)
       REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
+
+-- users: all accounts, with a role for each
+-- appointments: bookings, linked to users by user_id
+-- departments: list of department names
 
 CREATE TABLE IF NOT EXISTS departments (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
